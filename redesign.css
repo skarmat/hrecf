@@ -272,7 +272,9 @@ header ul li a:focus-visible::after {
 
 .home .image::after {
   position: absolute;
+  z-index: 2;
   inset: 0;
+  pointer-events: none;
   background:
     linear-gradient(90deg, rgba(7, 28, 24, .9) 0%, rgba(7, 28, 24, .7) 43%, rgba(7, 28, 24, .2) 100%),
     linear-gradient(0deg, rgba(7, 28, 24, .4), transparent 50%);
@@ -287,6 +289,12 @@ header ul li a:focus-visible::after {
   height: 100%;
   object-fit: cover;
   object-position: center 52%;
+  opacity: 0;
+  transition: opacity 1.25s ease-in-out;
+}
+
+.home .image img.is-active {
+  z-index: 1;
   opacity: 1;
 }
 
@@ -526,6 +534,7 @@ header ul li a:focus-visible::after {
   position: relative;
   display: flex;
   align-items: center;
+  height: auto;
   min-height: 620px;
   padding-block: 4rem;
   background-position: center;
@@ -735,6 +744,7 @@ button.btn1:hover {
   position: relative;
   display: flex;
   align-items: center;
+  height: auto;
   min-height: 510px;
   margin-top: clamp(5rem, 9vw, 8rem);
   padding-block: 4rem;
@@ -1580,5 +1590,9 @@ footer hr {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
+  }
+
+  .home .image img {
+    transition: none;
   }
 }

@@ -101,8 +101,11 @@
   </script>
 
   <section class="home" id="home">
-    <div class="image">
-      <img src="./image/hrecf8.jpg" class="slide">
+    <div class="image" aria-hidden="true">
+      <img src="./image/dji_gt_puga.jpg" class="hero-slide">
+      <img src="./image/hrecf8.jpg" class="hero-slide is-active">
+      <img src="./image/submer3.jpeg" class="hero-slide">
+      <img src="./image/maintenance1.jpg" class="hero-slide">
     </div>
     <div class="head_container">
       <div class="box">
@@ -113,16 +116,42 @@
       </div>
     </div>
     <div class="image_item">
-      <img src="./image/dji_gt_puga.jpg" alt="" class="slide active" onclick="img('./image/dji_gt_puga.jpg')">
-      <img src="./image/hrecf8.jpg" alt="" class="slide" onclick="img('image/hrecf8.jpg')">
-      <img src="./image/submer3.jpeg" alt="" class="slide" onclick="img('./image/submer3.jpeg')">
-      <img src="./image/maintenance1.jpg" alt="" class="slide" onclick="img('./image/maintenance1.jpg')">
+      <img src="./image/dji_gt_puga.jpg" alt="" class="slide" onclick="selectHeroSlide(0)">
+      <img src="./image/hrecf8.jpg" alt="" class="slide active" onclick="selectHeroSlide(1)">
+      <img src="./image/submer3.jpeg" alt="" class="slide" onclick="selectHeroSlide(2)">
+      <img src="./image/maintenance1.jpg" alt="" class="slide" onclick="selectHeroSlide(3)">
     </div>
   </section>
   <script>
-    function img(anything) {
-      document.querySelector('.slide').src = anything;
+    const heroSlides = Array.from(document.querySelectorAll('.home .hero-slide'));
+    const heroThumbnails = Array.from(document.querySelectorAll('.home .image_item img'));
+    let activeHeroSlide = 1;
+    let heroAutoplayTimer;
+
+    function scheduleHeroSlide() {
+      window.clearTimeout(heroAutoplayTimer);
+      if (document.hidden || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+      }
+
+      heroAutoplayTimer = window.setTimeout(() => {
+        selectHeroSlide((activeHeroSlide + 1) % heroSlides.length);
+      }, 6000);
     }
+
+    function selectHeroSlide(index) {
+      activeHeroSlide = index;
+      heroSlides.forEach((slide, slideIndex) => {
+        slide.classList.toggle('is-active', slideIndex === index);
+      });
+      heroThumbnails.forEach((thumbnail, thumbnailIndex) => {
+        thumbnail.classList.toggle('active', thumbnailIndex === index);
+      });
+      scheduleHeroSlide();
+    }
+
+    document.addEventListener('visibilitychange', scheduleHeroSlide);
+    scheduleHeroSlide();
 
     function change(change) {
       const line = document.querySelector('.image');
@@ -1103,7 +1132,7 @@ Through a combination of renewable energy sources, energy storage systems, and i
     </div>
     <hr>
     <div class="copyrights">
-     <p>All rights reserved © 2024 Himalayan Renewable Energy and Construction Firm (HRECF), Leh Ladakh // rev 2024.04.16.14231
+     <p>All rights reserved © 2027 Himalayan Renewable Energy and Construction Firm (HRECF), Leh Ladakh // rev 2027.12.23.14232
       <br>
       
       <i style="font-size: 12px;"> site designed & developed by <a style="text-decoration: none; color: rgb(149, 149, 149);" href="mailto:jullayindia@gmail.com">skar.maa</a> </i>
